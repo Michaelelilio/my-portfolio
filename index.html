@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Michael Elilio - Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* ===== Variables ===== */
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --primary-dark: #4338CA;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #111827;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        /* ===== Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+
+        p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ===== Header ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        /* ===== Hero Section ===== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== About Section ===== */
+        #about {
+            background-color: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills {
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== Projects Section ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== Contact Section ===== */
+        #contact {
+            background-color: var(--light-gray);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-link {
+            color: #9CA3AF;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-copyright {
+            color: #9CA3AF;
+            font-size: 0.875rem;
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-btns, .social-links {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .skills {
+                justify-content: center;
+            }
+
+            .certificates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .contact-container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .certificates-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-info {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* ===== Animations ===== */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>Michael</span>
+                </a>
+                <nav>
+                    <ul style="display: flex; gap: 2rem; list-style: none;">
+                        <li><a href="#hero" class="nav-link">Home</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                        <li><a href="#projects" class="nav-link">Projects</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-right">
+                    <h6 style="color: var(--primary); margin-bottom: 1rem;">Hello, I'm</h6>
+                    <h1>John Michael Elilio <span style="color: var(--primary);">4th Year Student</span></h1>
+                    <p>I'm a dedicated 4th-year student currently working on my portfolio project. This website showcases my journey, skills, and projects as I prepare for my future career in technology.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Contact Me</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/unmikebarelilio" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/unmikee/" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image" data-aos="fade-left" style="display: flex; justify-content: center; align-items: center;">
+                    <!-- Replace the src with your 2x2 picture -->
+                    <img src="2x2.jpg" alt="John Michael Elilio - 4th Year Student" style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 5px solid var(--primary-light);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>About Me</h2>
+                <p>Get to know more about me</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <h3>Educational Background</h3>
+                    <div class="education-item" style="margin-bottom: 2rem;">
+                        <h4>College</h4>
+                        <p>Santa Rita College</p>
+                        <p class="text-muted">Computer Science</p>
+                    </div>
+                    
+                    <div class="education-item" style="margin-bottom: 2rem;">
+                        <h4>Senior High School</h4>
+                        <p>Porac National High School</p>
+                    </div>
+                    
+                    <div class="education-item" style="margin-bottom: 2rem;">
+                        <h4>Elementary</h4>
+                        <p>Babo Pangulo Elementary School</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Contact Information</h3>
+                    <div style="margin-bottom: 2rem;">
+                        <p><i class="fas fa-phone"></i> 0981 748 4791</p>
+                        <p><i class="fas fa-envelope"></i> michaelelilio00@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 315 Babo Pangulo, Porac, Pampanga</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Skills</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="skill-tag">Software Development</div>
+                        <div class="skill-tag">Project Management (ERP)</div>
+                        <div class="skill-tag">Budgeting and Cost Analysis</div>
+                        <div class="skill-tag">Process Improvement</div>
+                        <div class="skill-tag">Staff and User Training</div>
+                        <div class="skill-tag">Teamwork and Communication</div>
+                        <div class="skill-tag">Adaptability</div>
+                        <div class="skill-tag">Multitasking</div>
+                    </div>
+                </div>
+                <div class="about-image" data-aos="fade-left" style="display: flex; flex-direction: column; gap: 2rem;">
+                    <h3>Work Experience</h3>
+                    <div class="experience-item" style="background: white; padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+                        <h4>Cook, Barista, Serving Crew</h4>
+                        <p>TopGrill Restaurant</p>
+                        <p class="text-muted">2024 - 2025</p>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                            <li>Prepared and served food and beverages</li>
+                            <li>Provided excellent customer service</li>
+                            <li>Maintained cleanliness and food safety standards</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item" style="background: white; padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+                        <h4>Operation Staff</h4>
+                        <p>Poracqua Water Station</p>
+                        <p class="text-muted">2019 - 2020</p>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                            <li>Managed daily operations</li>
+                            <li>Handled customer inquiries and orders</li>
+                            <li>Maintained inventory and equipment</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item" style="background: white; padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+                        <h4>Part-Time Barista & Cook</h4>
+                        <p>ScoopiClouds</p>
+                        <p class="text-muted">2021 - 2022</p>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                            <li>Prepared coffee and food items</li>
+                            <li>Maintained clean work environment</li>
+                            <li>Assisted in inventory management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Certificates</h2>
+                <p>My achievements and certifications</p>
+            </div>
+            <div class="certificates-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div class="certificate-card" data-aos="fade-up" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="39e14ce9-39f7-43bc-a470-b586fe04d942.jpg" alt="Certificate 1" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Certificate of Completion</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Web Development Basics</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="100" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="4141ba6a-ebb3-4770-828b-2565b7b009e2.jpg" alt="Certificate 2" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Programming Fundamentals</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Computer Science</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="200" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="6bda92c9-a7f8-4685-b263-721afb1eb50a.jpg" alt="Certificate 3" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Responsive Web Design</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">UI/UX Development</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="300" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="94bf996c-538e-4d13-9c43-14e53da2c7d3.jpg" alt="Certificate 4" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">JavaScript Fundamentals</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Web Development</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="990da285-5936-429b-8c99-0269f2a563a5.jpg" alt="Certificate 5" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Database Management</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">SQL & NoSQL</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="100" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="f7c1a3a6-318a-4d62-9c86-291ca112297b.jpg" alt="Certificate 6" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Mobile App Development</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">React Native</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="200" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="fc246c12-f69a-44b9-a851-e7a4333bedd6.jpg" alt="Certificate 7" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Cloud Computing</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">AWS & Azure</p>
+                    </div>
+                </div>
+                
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="300" style="background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <div class="certificate-image" style="height: 180px; overflow: hidden;">
+                        <img src="ffba05c7-372a-4402-a991-5bc81457f360.jpg" alt="Certificate 8" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="certificate-info" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Cybersecurity Basics</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Online Safety</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+                <p>Feel free to reach out to me</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info" data-aos="fade-up">
+                    <h3>Get in Touch</h3>
+                    <p>Feel free to reach out to me through the contact information provided. I'll get back to you as soon as possible!</p>
+                    <div class="social-links" style="justify-content: flex-start; margin-top: 2rem; gap: 1rem;">
+                        <a href="https://www.facebook.com/unmikebarelilio" class="social-link" aria-label="Facebook" style="background: #1877F2; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/unmikee/" class="social-link" aria-label="Instagram" style="background: #E1306C; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-code"></i>
+                    <span>Michael</span>
+                </a>
+                <div class="footer-links">
+                <div class="footer-social">
+                    <!-- Social links removed as per request -->
+                </div>
+                <p class="footer-copyright">&copy; 2025 John Michael Elilio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" id="back-to-top" class="back-to-top" style="display: none; position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px; background: var(--gradient); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); z-index: 999; transition: var(--transition);">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                header.classList.remove('scrolled');
+                return;
+            }
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                // Scroll down
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // Scroll up
+                header.style.transform = 'translateY(0)';
+                header.classList.add('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate skill bars on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        const animateSkillBars = () => {
+            skillBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                const isVisible = (rect.top >= 0) && (rect.bottom <= window.innerHeight);
+                
+                if (isVisible && !bar.style.width) {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                }
+            });
+        };
+
+        // Run once on page load
+        animateSkillBars();
+        
+        // Run on scroll
+        window.addEventListener('scroll', animateSkillBars);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact form removed as per user request
+    </script>
+</body>
+</html>
